@@ -1,0 +1,105 @@
+{
+  "collections": {
+    "matches": {
+      "description": "Stores all match information",
+      "fields": {
+        "id": "string",
+        "teamAId": "string",
+        "teamBId": "string",
+        "status": "enum: NOT_STARTED, IN_PROGRESS, COMPLETED",
+        "tossWinner": "string",
+        "tossDecision": "enum: bat, bowl",
+        "result": "object: {winner, winType, margin, summary}",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp",
+        "completedAt": "timestamp"
+      }
+    },
+    "innings": {
+      "description": "Stores innings data for each team",
+      "fields": {
+        "id": "string",
+        "matchId": "string",
+        "inningsNumber": "number (1-4)",
+        "teamId": "string",
+        "status": "enum: NOT_STARTED, IN_PROGRESS, COMPLETED",
+        "totalRuns": "number",
+        "totalWickets": "number",
+        "oversCompleted": "number",
+        "ballsInCurrentOver": "number",
+        "currentBatterId": "string",
+        "currentBowlerId": "string",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "teams": {
+      "description": "Stores team information",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "playerIds": "array",
+        "totalMatches": "number",
+        "totalWins": "number",
+        "createdAt": "timestamp"
+      }
+    },
+    "players": {
+      "description": "Stores player information",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "role": "enum: batter, bowler, allrounder",
+        "jerseyNumber": "number",
+        "teamIds": "array",
+        "totalMatches": "number",
+        "createdAt": "timestamp"
+      }
+    },
+    "scorecards": {
+      "description": "Stores scorecard for batters and bowlers",
+      "fields": {
+        "id": "string",
+        "inningsId": "string",
+        "playerId": "string",
+        "type": "enum: batter, bowler",
+        "runs": "number",
+        "ballsFaced": "number",
+        "fours": "number",
+        "sixes": "number",
+        "isOut": "boolean",
+        "outType": "string",
+        "bowledBy": "string",
+        "overs": "number",
+        "runsConceded": "number",
+        "wicketsTaken": "number",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp"
+      }
+    },
+    "orange_cap": {
+      "description": "Leaderboard for highest run scorers",
+      "fields": {
+        "id": "string",
+        "playerId": "string",
+        "playerName": "string",
+        "totalRuns": "number",
+        "matchesPlayed": "number",
+        "averageRuns": "number",
+        "updatedAt": "timestamp"
+      }
+    },
+    "purple_cap": {
+      "description": "Leaderboard for highest wicket takers",
+      "fields": {
+        "id": "string",
+        "playerId": "string",
+        "playerName": "string",
+        "totalWickets": "number",
+        "matchesPlayed": "number",
+        "economy": "number",
+        "updatedAt": "timestamp"
+      }
+    }
+  }
+}
